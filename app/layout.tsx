@@ -1,43 +1,47 @@
-import React from "react"
-import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import './globals.css'
+import type { Metadata, Viewport } from "next"
+import { Host_Grotesk } from "next/font/google"
+import { Analytics } from "@vercel/analytics/next"
+import "./globals.css"
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const host = Host_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-host",
+  display: "swap",
+})
+
+const description =
+  "Lucentir builds tools that show where AI systems fail: vision models, agents, and the apps built with them."
 
 export const metadata: Metadata = {
-  title: 'Home | Lucentir',
-  description: 'Lucentir designs, builds, and deploys reliable data-driven software systems for research organizations, enterprises, and public-sector partners.',
-  generator: 'Lucentir',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+  metadataBase: new URL("https://www.lucentir.com"),
+  title: {
+    default: "Lucentir",
+    template: "%s | Lucentir",
+  },
+  description,
+  openGraph: {
+    title: "Lucentir",
+    description,
+    url: "https://www.lucentir.com",
+    siteName: "Lucentir",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Lucentir",
+    description,
   },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#000000",
+  colorScheme: "dark",
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`font-sans antialiased bg-black text-white`}>
+    <html lang="en" className={host.variable}>
+      <body>
         {children}
         <Analytics />
       </body>
